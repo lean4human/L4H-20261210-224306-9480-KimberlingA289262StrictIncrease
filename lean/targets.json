@@ -24,6 +24,30 @@
           "value": "这个猜想要求证明由下取整函数定义的整系数形式幂级数取倒数后，从零次项起每对相邻系数都严格递增。"
         }
       },
+      "review": {
+        "boundary_cases": "The denominator constant term is one. The first adjacent pair compares the constant coefficient of the inverse with its degree one coefficient, consistent with the offset and listed terms.",
+        "correspondence": {
+          "conclusion": "The integer reciprocal exists uniquely and its coefficient at each natural degree is strictly smaller than the coefficient at the next degree.",
+          "correspondence": "The fixed denominator, unique formal reciprocal, zero based indexing and direction of each strict comparison match the OEIS definition and its entire conjecture.",
+          "definitions": "Use the floor of eleven sevenths times the successor of each degree, with alternating signs starting positive. Take the formal reciprocal over the integers and extract its coefficients.",
+          "hypotheses": "The slope is fixed and each degree is natural. The denominator constant term is one by definition, which guarantees the reciprocal exists over the integers.",
+          "reviewer": "site-review-hmRvn3zjzAS14IL96VKDqsqtv3hjAb40U45E3koTnUk",
+          "scope": "The target covers the complete conjecture for A289262. The rational generating function and recurrence are descriptions of the sequence. The cross references do not pose any independent subquestion in this entry.",
+          "source_statement": "In revision 23 of OEIS A289262, the sole COMMENT conjectures that the sequence is strictly increasing. The NAME, first FORMULA and OFFSET identify the sequence and its start."
+        },
+        "dependencies": "The target uses rational floor and integer formal power series from Mathlib. It depends on neither the rational generating function attributed to Barker nor the Trureturing proof as a premise.",
+        "domains": "The quotient inside the floor is rational, the floor values and series coefficients are integers, and the degrees and sequence indices are natural numbers.",
+        "evidence": {
+          "audit_sha256": "7c9a9c81081e9ec41a691a4a47cca4abb816a6e262a082d588ff9255aacaf545",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5197c3ac0adc2c0dcc2f9ffe60ca79617dcbd592ff9ebbc236e92f98a6e8144b"
+        },
+        "nonvacuity": "The denominator is defined at all degrees and has unit constant term. The first conjunct states that the inverse exists uniquely, making the all index comparison substantive.",
+        "preparer": "site-publication-973883692ebca89419f2cd2c620b09310178c15b",
+        "reviewer": "site-review-hmRvn3zjzAS14IL96VKDqsqtv3hjAb40U45E3koTnUk",
+        "source_sha256": "e4be36ea3da69617ec7cc6ee9f4b898f921c1e789a9e869133a72fc66a4ef403",
+        "target_digest": "5ad376f058b362e61c67bb650451dbbfee209e65492d2584659681c0d0987853"
+      },
       "source": {
         "authors": [
           "Clark Kimberling"
@@ -34,7 +58,7 @@
         "revision": "973883692ebca89419f2cd2c620b09310178c15b",
         "sha256": "e4be36ea3da69617ec7cc6ee9f4b898f921c1e789a9e869133a72fc66a4ef403"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5ad376f058b362e61c67bb650451dbbfee209e65492d2584659681c0d0987853"
     }
   }
