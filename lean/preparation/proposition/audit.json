@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Degree zero gives the unit constant coefficient one. Degree one gives negative three, which checks the successor in the floor and the alternating sign.",
+      "clause": "original-denominator",
+      "conclusion": "The target constructs the integer formal power series in the source. The coefficient sign starts positive and alternates by degree, as in the first OEIS formula.",
+      "definitions": "The degree n coefficient is the integer floor of eleven sevenths times the successor of n, multiplied by negative one to the power n. This is the coefficient constructor in the target.",
+      "dependencies": "The exact rational cast preserves the natural degree, and the rational floor and integer formal power series constructor implement the source operations.",
+      "hypotheses": "The exponent is a natural degree and the floor acts on a rational argument. The prescription requires no parity restriction or additional parameter hypotheses.",
+      "nonvacuity": "The coefficient constructor takes a total integer valued function on the naturals and defines one series at all degrees, including degree zero.",
+      "quantifiers": "The coefficient prescription applies at every natural degree of one fixed series. The slope is the fixed rational number eleven sevenths.",
+      "scope_and_credit": "This is the original denominator in Clark Kimberling’s OEIS entry, in its name and first formula. Barker’s alternate rational generating function is credited separately.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree zero equation for the product forces the constant coefficient of the inverse to be one, in agreement with the first OEIS term.",
+      "clause": "unique-reciprocal",
+      "conclusion": "The unique existence statement makes the OEIS reciprocal precise over the integers. It does not change which series supplies the coefficients.",
+      "definitions": "The inverse is specified by its formal product with the series, with one denoting the constant unit series in the commutative ring of integer formal power series.",
+      "dependencies": "The inverse criterion for formal power series with a unit constant term supplies existence. Commutativity and the product identity give uniqueness.",
+      "hypotheses": "The constant term of the denominator is one by the prescribed floor at degree zero. This fact follows from the definition and is not a new assumption on the conjecture.",
+      "nonvacuity": "A formal series with unit constant term has an inverse over the integers. The first conjunct independently requires that this inverse exist, so the later conditional cannot settle the problem vacuously.",
+      "quantifiers": "The first conjunct requires exactly one integer formal power series whose product with the fixed denominator is one. It asserts existence as well as uniqueness.",
+      "scope_and_credit": "This conjunct spells out the interpretation of the reciprocal in the OEIS definition. The entry does not pose existence and uniqueness as a separate conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first comparison covers degrees zero and one, whose OEIS values are one and three. The initial zero in the OEIS offset sets the domain.",
+      "clause": "all-adjacent-coefficients",
+      "conclusion": "The coefficient at degree n is strictly less than the coefficient at its successor degree. Adjacent strict inequalities give strict increase of the sequence by transitivity.",
+      "definitions": "Term n is the degree n coefficient of the reciprocal series. The two Lean coefficient calls select that term and the term at the successor degree.",
+      "dependencies": "Coefficient extraction in integer formal power series and the strict order on the integers suffice to state the conjecture. Barker’s formula and tabulated values are not hypotheses.",
+      "hypotheses": "The product equation identifies the reciprocal. There is no eventual threshold, positivity premise, analytic convergence requirement or restriction to selected indices.",
+      "nonvacuity": "The first conjunct supplies the series to which the comparison applies. The natural index includes zero and extends to every successor pair.",
+      "quantifiers": "For every integer formal power series satisfying the inverse equation, the target compares adjacent coefficients at every natural degree, starting at zero.",
+      "scope_and_credit": "This is the entire conjecture in the COMMENT field of Kimberling’s OEIS entry. The Trureturing Blueprint and its fixed result provide the later proof credit.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5197c3ac0adc2c0dcc2f9ffe60ca79617dcbd592ff9ebbc236e92f98a6e8144b",
+  "repository": "lean4human/L4H-20261210-224306-9480-KimberlingA289262StrictIncrease",
+  "reviewer_operation": "site-review-hmRvn3zjzAS14IL96VKDqsqtv3hjAb40U45E3koTnUk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Revision 23 of OEIS A289262 contains one conjectural comment. Its name and first formula determine the reciprocal of the alternating floor series at the fixed slope eleven sevenths, and its offset starts the sequence at degree zero. The manuscript and the target cover that denominator, the existence and uniqueness implicit in the reciprocal, and strict increase at every adjacent pair. The data, alternate generating function, recurrence and cross references supply context without adding a separate original question. The Trureturing result is credited as the later solution of this entire conjecture.",
+  "source_digest": "e4be36ea3da69617ec7cc6ee9f4b898f921c1e789a9e869133a72fc66a4ef403",
+  "target_id": "proposition"
+}
