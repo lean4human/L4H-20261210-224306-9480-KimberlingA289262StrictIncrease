@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider the formal power series\n\n$$F(X)=\\sum_{n\\ge 0}(-1)^n\\left\\lfloor\\frac{11(n+1)}{7}\\right\\rfloor X^n\\in\\mathbb{Z}[[X]].$$",
+      "id": "original-denominator",
+      "lean_fragment": "  let F : PowerSeries ℤ :=\n    PowerSeries.mk (fun n => (-1) ^ n * ⌊(11 : ℚ) * ((n : ℚ) + 1) / 7⌋)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Work over the integers. Since $[X^0]F(X)=\\lfloor 11/7\\rfloor=1$, there is a unique $A(X)\\in\\mathbb{Z}[[X]]$ with $A(X)F(X)=1$. The index $n$ starts at $0$, in keeping with the OEIS offset.",
+      "id": "unique-reciprocal",
+      "lean_fragment": "  (∃! A : PowerSeries ℤ, A * F = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(X)=1/F(X)$ and let $a_n=[X^n]A(X)$. Prove Kimberling’s conjecture that the coefficients are strictly increasing.\n\n$$a_n<a_{n+1}\\qquad\\text{for every }n\\in\\mathbb{N}.$$",
+      "id": "all-adjacent-coefficients",
+      "lean_fragment": "    ∀ A : PowerSeries ℤ, A * F = 1 →\n      ∀ n : ℕ, PowerSeries.coeff n A < PowerSeries.coeff (n + 1) A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-973883692ebca89419f2cd2c620b09310178c15b",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the integer formal power series using rational floor values, states that it has a unique reciprocal, and expresses strict increase at every natural index, including zero.",
+      "credit": "Clark Kimberling is credited with the OEIS entry and conjecture. The entry is dated July 2017. Colin Barker provided the rational generating function and a table of terms. Trureturing later proved the conjecture in Lean.",
+      "motivation": "Clark Kimberling’s OEIS entry asks whether every term in the reciprocal of an alternating floor series with slope eleven sevenths is strictly smaller than the next, starting at the constant term.",
+      "statement": "Consider the formal power series\n\n$$F(X)=\\sum_{n\\ge 0}(-1)^n\\left\\lfloor\\frac{11(n+1)}{7}\\right\\rfloor X^n\\in\\mathbb{Z}[[X]].$$\n\nLet $A(X)=1/F(X)$ and let $a_n=[X^n]A(X)$. Prove Kimberling’s conjecture that the coefficients are strictly increasing.\n\n$$a_n<a_{n+1}\\qquad\\text{for every }n\\in\\mathbb{N}.$$",
+      "title": "Kimberling’s strict increase conjecture for OEIS A289262"
+    },
+    "zh": {
+      "contribution": "冻结命题用有理数的下取整值定义整系数形式幂级数，明确其倒数存在且唯一，并要求从零开始的每个自然数指标都满足相邻系数严格递增。",
+      "credit": "OEIS 条目及其中的猜想归于 Clark Kimberling，条目署期为 2017 年 7 月。Colin Barker 给出了有理生成函数和数列表。Trureturing 随后在 Lean 中证明了该猜想。",
+      "motivation": "Clark Kimberling 在 OEIS 条目中询问：将斜率为七分之十一的交错下取整形式幂级数取倒数后，从常数项起，每一项是否都严格小于下一项。",
+      "statement": "考虑形式幂级数\n\n$$F(X)=\\sum_{n\\ge 0}(-1)^n\\left\\lfloor\\frac{11(n+1)}{7}\\right\\rfloor X^n\\in\\mathbb{Z}[[X]].$$\n\n令 $A(X)=1/F(X)$，并令 $a_n=[X^n]A(X)$。证明 Kimberling 的猜想，即这些系数严格递增。\n\n$$a_n<a_{n+1}\\qquad(n\\in\\mathbb{N}).$$",
+      "title": "Kimberling 关于 OEIS A289262 严格递增的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-224306-9480-KimberlingA289262StrictIncrease",
+  "review_scope": {
+    "boundary_cases": "The denominator constant term is one. The first adjacent pair compares the constant coefficient of the inverse with its degree one coefficient, consistent with the offset and listed terms.",
+    "correspondence": {
+      "conclusion": "The integer reciprocal exists uniquely and its coefficient at each natural degree is strictly smaller than the coefficient at the next degree.",
+      "correspondence": "The fixed denominator, unique formal reciprocal, zero based indexing and direction of each strict comparison match the OEIS definition and its entire conjecture.",
+      "definitions": "Use the floor of eleven sevenths times the successor of each degree, with alternating signs starting positive. Take the formal reciprocal over the integers and extract its coefficients.",
+      "hypotheses": "The slope is fixed and each degree is natural. The denominator constant term is one by definition, which guarantees the reciprocal exists over the integers.",
+      "reviewer": "site-review-hmRvn3zjzAS14IL96VKDqsqtv3hjAb40U45E3koTnUk",
+      "scope": "The target covers the complete conjecture for A289262. The rational generating function and recurrence are descriptions of the sequence. The cross references do not pose any independent subquestion in this entry.",
+      "source_statement": "In revision 23 of OEIS A289262, the sole COMMENT conjectures that the sequence is strictly increasing. The NAME, first FORMULA and OFFSET identify the sequence and its start."
+    },
+    "dependencies": "The target uses rational floor and integer formal power series from Mathlib. It depends on neither the rational generating function attributed to Barker nor the Trureturing proof as a premise.",
+    "domains": "The quotient inside the floor is rational, the floor values and series coefficients are integers, and the degrees and sequence indices are natural numbers.",
+    "nonvacuity": "The denominator is defined at all degrees and has unit constant term. The first conjunct states that the inverse exists uniquely, making the all index comparison substantive.",
+    "preparer": "site-publication-973883692ebca89419f2cd2c620b09310178c15b",
+    "reviewer": "site-review-hmRvn3zjzAS14IL96VKDqsqtv3hjAb40U45E3koTnUk",
+    "source_sha256": "e4be36ea3da69617ec7cc6ee9f4b898f921c1e789a9e869133a72fc66a4ef403",
+    "target_digest": "5ad376f058b362e61c67bb650451dbbfee209e65492d2584659681c0d0987853"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Clark Kimberling"
+    ],
+    "locator": "OEIS A289262, revision 23, COMMENT. See NAME, FORMULA and OFFSET for the sequence definition.",
+    "path": "README.md",
+    "prior_credit": "Clark Kimberling is credited with the OEIS entry and conjecture. Colin Barker supplied a rational generating function and a table of terms. The Trureturing formalization proves strict increase for the original reciprocal floor series.",
+    "revision": "973883692ebca89419f2cd2c620b09310178c15b",
+    "sha256": "e4be36ea3da69617ec7cc6ee9f4b898f921c1e789a9e869133a72fc66a4ef403"
+  },
+  "source_digest": "e4be36ea3da69617ec7cc6ee9f4b898f921c1e789a9e869133a72fc66a4ef403",
+  "sources": {
+    "README.md": {
+      "sha256": "e4be36ea3da69617ec7cc6ee9f4b898f921c1e789a9e869133a72fc66a4ef403"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Rat.Floor\nimport Mathlib.RingTheory.PowerSeries.Inverse\n\ndef wishpool_target_prop : Prop :=\n  let F : PowerSeries ℤ :=\n    PowerSeries.mk (fun n => (-1) ^ n * ⌊(11 : ℚ) * ((n : ℚ) + 1) / 7⌋)\n  (∃! A : PowerSeries ℤ, A * F = 1) ∧\n    ∀ A : PowerSeries ℤ, A * F = 1 →\n      ∀ n : ℕ, PowerSeries.coeff n A < PowerSeries.coeff (n + 1) A\n",
+    "state": "preparing",
+    "target_digest": "5ad376f058b362e61c67bb650451dbbfee209e65492d2584659681c0d0987853"
+  },
+  "target_id": "proposition"
+}
